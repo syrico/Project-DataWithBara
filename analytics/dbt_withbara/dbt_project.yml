@@ -1,0 +1,77 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'dbt_withbara'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'dbt_withbara'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+models:
+  dbt_withbara:
+    # Config indicated by + and applies to all files under models/example/
+    example:
+      +materialized: view
+
+seeds:
+  dbt_withbara:
+
+    source_crm:
+      +schema: bronze
+
+      cust_info:
+        +column_types:
+          cst_id: int
+          cst_key: TEXT
+          cst_firstname: TEXT
+          cst_lastname: TEXT
+          cst_marital_status: TEXT
+          cst_gndr: TEXT
+          cst_create_date: date
+      
+      prd_info:
+        +column_types:
+          prd_id: int 
+          prd_key: text
+          prd_nm: text
+          prd_cost: text
+          prd_line: text
+          prd_start_dt: date
+          prd_end_dt: date
+      
+      sales_details:
+        +column_types:
+          sls_ord_num: text
+          sls_prd_key: text
+          sls_cust_id: int
+          sls_order_dt: text
+          sls_ship_dt: text
+          sls_due_dt: text
+          sls_sales: int
+          sls_quantity: int
+          sls_price: float
+
+    source_erp:
+      +schema: bronze
