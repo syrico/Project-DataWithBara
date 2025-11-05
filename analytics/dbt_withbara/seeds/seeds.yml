@@ -1,0 +1,43 @@
+version: 2 
+
+seeds:
+  - name: cust_info
+    config:
+      alias: crm_cust_info
+    description: "customer_info"
+    columns:
+      - name: cst_id,
+      - name: cst_key
+      - name: cst_firstname
+      - name: cst_lastname
+      - name: cst_marital_status
+      - name: cst_gndr
+      - name: cst_create_date
+
+  - name: prd_info 
+    config:
+      alias: crm_prd_info
+    description: "Production Information"
+    columns:
+      - name: prd_id
+      - name: prd_key
+      - name: prd_nm
+      - name: prd_cost
+      - name: prd_line
+      - name: prd_start_dt
+      - name: prd_end_dt
+  
+  - name: sales_details    
+    config:
+      alias: crm_sales_details
+    description: "Details of Sales"
+    columns:
+      - name: sls_ord_num
+      - name: sls_prd_key
+      - name: sls_cust_id
+      - name: sls_order_dt
+      - name: sls_ship_dt
+      - name: sls_due_dt
+      - name: sls_sales
+      - name: sls_quantity
+      - name: sls_price

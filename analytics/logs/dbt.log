@@ -1,0 +1,59 @@
+[0m08:35:00.876264 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fc03f9aae90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fc03e7103a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fc03e710340>]}
+
+
+============================== 08:35:00.882756 | 89729412-f0d1-43c6-b80c-f7c2a78a6dbf ==============================
+[0m08:35:00.882756 [info ] [MainThread]: Running with dbt=1.10.13
+[0m08:35:00.883942 [debug] [MainThread]: running dbt with arguments {'warn_error': 'None', 'profiles_dir': '/home/ubuntu/.dbt', 'version_check': 'True', 'partial_parse': 'True', 'fail_fast': 'False', 'write_json': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_format': 'default', 'use_colors': 'True', 'target_path': 'None', 'static_parser': 'True', 'debug': 'False', 'cache_selected_only': 'False', 'send_anonymous_usage_stats': 'True', 'introspect': 'True', 'printer_width': '80', 'indirect_selection': 'eager', 'log_path': 'logs', 'quiet': 'False', 'log_cache_events': 'False', 'no_print': 'None', 'invocation_command': 'dbt init', 'use_experimental_parser': 'False', 'empty': 'None'}
+[0m08:44:29.742672 [error] [MainThread]: Encountered an error:
+
+[0m08:44:29.747563 [error] [MainThread]: Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/dbt/cli/requires.py", line 178, in wrapper
+    result, success = func(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/dbt/cli/requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/dbt/cli/main.py", line 483, in init
+    results = task.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/dbt/task/init.py", line 324, in run
+    project_name = self.get_valid_project_name()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/dbt/task/init.py", line 278, in get_valid_project_name
+    name = click.prompt("Enter a name for your project (letters, digits, underscore)")
+  File "/usr/lib/python3/dist-packages/click/termui.py", line 168, in prompt
+    value = prompt_func(prompt)
+  File "/usr/lib/python3/dist-packages/click/termui.py", line 150, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m08:44:29.750640 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": false, "command_wall_clock_time": 568.9858, "process_in_blocks": "65040", "process_kernel_time": 0.622371, "process_mem_max_rss": "95456", "process_out_blocks": "16", "process_user_time": 2.275695}
+[0m08:44:29.752022 [debug] [MainThread]: Command `dbt init` failed at 08:44:29.751785 after 568.99 seconds
+[0m08:44:29.752964 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fc03f9aae90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fc03e710460>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fc03e70f820>]}
+[0m08:44:29.753893 [debug] [MainThread]: Flushing usage events
+[0m09:14:25.170892 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff823312f50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff822079810>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff8220797b0>]}
+
+
+============================== 09:14:25.175501 | 19e56e17-7533-4381-bb13-ff85459ad5f1 ==============================
+[0m09:14:25.175501 [info ] [MainThread]: Running with dbt=1.10.13
+[0m09:14:25.176627 [debug] [MainThread]: running dbt with arguments {'profiles_dir': '/home/ubuntu/.dbt', 'log_path': 'logs', 'static_parser': 'True', 'cache_selected_only': 'False', 'quiet': 'False', 'fail_fast': 'False', 'send_anonymous_usage_stats': 'True', 'invocation_command': 'dbt init', 'introspect': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'write_json': 'True', 'debug': 'False', 'warn_error': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'no_print': 'None', 'version_check': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_format': 'default', 'empty': 'None', 'target_path': 'None'}
+[0m09:14:42.888071 [debug] [MainThread]: Starter project path: /home/ubuntu/.local/lib/python3.10/site-packages/dbt/include/starter_project
+[0m09:14:42.894344 [info ] [MainThread]: 
+Your new dbt project "dbt_withbara" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m09:14:42.895163 [info ] [MainThread]: Setting up your profile.
+[0m09:15:04.862054 [info ] [MainThread]: Profile dbt_withbara written to /home/ubuntu/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m09:15:04.865579 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 39.794, "process_in_blocks": "9752", "process_kernel_time": 0.136524, "process_mem_max_rss": "100332", "process_out_blocks": "88", "process_user_time": 2.411937}
+[0m09:15:04.867773 [debug] [MainThread]: Command `dbt init` succeeded at 09:15:04.867259 after 39.80 seconds
+[0m09:15:04.869623 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff823312f50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff821f84100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff822079750>]}
+[0m09:15:04.871659 [debug] [MainThread]: Flushing usage events
+[0m09:15:07.619507 [debug] [MainThread]: An error was encountered while trying to flush usage events
